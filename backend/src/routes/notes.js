@@ -126,32 +126,31 @@ notesRouter.delete("/:id", async (req, res) => {
   res.json({ ok: true });
 });
 
-notesRouter.get("/:id/export.md", async (req, res) => {
+notesRouter.get("/:id/export/:kind", async (req, res) => {
   const note = await prisma.note.findFirst({
     where: { id: req.params.id, userId: req.userId },
   });
   if (!note) return res.status(404).json({ error: "Note not found" });
-  const filename = `${safeFilename(note.title)}.md`;
-  res.setHeader("Content-Type", "text/markdown; charset=utf-8");
-  res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
-  res.send(note.content);
-});
-
-notesRouter.get("/:id/export.pdf", async (req, res) => {
-  const note = await prisma.note.findFirst({
-    where: { id: req.params.id, userId: req.userId },
-  });
-  if (!note) return res.status(404).json({ error: "Note not found" });
-  try {
-    const pdf = await noteToPdfBuffer(note);
-    const filename = `${safeFilename(note.title)}.pdf`;
-    res.setHeader("Content-Type", "application/pdf");
+  const kind = req.params.kind;
+  if (kind === "md") {
+    const filename = `${safeFilename(note.title)}.md`;
+    res.setHeader("Content-Type", "text/markdown; charset=utf-8");
     res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
-    res.send(pdf);
-  } catch (err) {
-    console.error("PDF export failed:", err);
-    res.status(500).json({ error: "Could not export PDF" });
+    return res.send(note.content);
   }
+  if (kind === "pdf") {
+    try {
+      const pdf = await noteToPdfBuffer(note);
+      const filename = `${safeFilename(note.title)}.pdf`;
+      res.setHeader("Content-Type", "application/pdf");
+      res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+      return res.send(pdf);
+    } catch (err) {
+      console.error("PDF export failed:", err);
+      return res.status(500).json({ error: "Could not export PDF" });
+    }
+  }
+  return res.status(400).json({ error: "Unknown export format" });
 });
 
 function safeFilename(title) {

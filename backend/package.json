@@ -6,7 +6,9 @@
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
     "migrate": "prisma migrate dev",
-    "generate": "prisma generate"
+    "migrate:deploy": "prisma migrate deploy",
+    "generate": "prisma generate",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@prisma/client": "^6.10.1",

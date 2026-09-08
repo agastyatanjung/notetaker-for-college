@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600&display=swap");
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --color-paper: #f3efe6;
+  --color-ink: #1a2332;
+  --color-muted: #5c6b7a;
+  --color-line: #d9d1c3;
+  --color-accent: #0d7377;
+  --color-accent-hover: #095c5f;
+  --color-record: #c23b3b;
+  --color-sidebar: #ebe4d6;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.note-preview h1 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 640;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.note-preview h2 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 560;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.note-preview h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 1.1rem 0 0.35rem;
+}
+
+.note-preview p {
+  margin: 0.45rem 0;
+  line-height: 1.65;
+}
+
+.note-preview ul,
+.note-preview ol {
+  margin: 0.35rem 0 0.7rem;
+  padding-left: 1.25rem;
+}
+
+.note-preview li {
+  margin: 0.2rem 0;
+  line-height: 1.55;
+}
+
+.note-preview strong {
+  font-weight: 600;
+}
+
+.note-preview blockquote {
+  margin: 0.75rem 0 1.1rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-muted);
+}
